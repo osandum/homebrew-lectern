@@ -6,10 +6,12 @@ class Lectern < Formula
   url "https://github.com/osandum/lectern/archive/refs/tags/v0.4.9.tar.gz"
   sha256 "75c47a972c8679933c2cba8501c03abf4ea6ef0ee41aa5888b4480c54f4a0669"
   license "GPL-2.0-or-later"
+  revision 1
 
   depends_on "gtk4"
   depends_on "libadwaita"
   depends_on "librsvg"
+  depends_on "libsoup" # remote images, fetched only when asked for
   depends_on "pygobject3"
   depends_on "python@3.15"
 
