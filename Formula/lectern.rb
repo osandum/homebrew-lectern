@@ -3,10 +3,9 @@ class Lectern < Formula
 
   desc "Read-only Markdown viewer for GNOME, in the style of Papers"
   homepage "https://github.com/osandum/lectern"
-  url "https://github.com/osandum/lectern/archive/refs/tags/v0.4.9.tar.gz"
-  sha256 "75c47a972c8679933c2cba8501c03abf4ea6ef0ee41aa5888b4480c54f4a0669"
+  url "https://github.com/osandum/lectern/archive/refs/tags/v0.4.10.tar.gz"
+  sha256 "cd4bb871222789dad419d8828e643659988fbb6c283dfc5861d12bc12011e3e8"
   license "GPL-2.0-or-later"
-  revision 1
 
   depends_on "gtk4"
   depends_on "libadwaita"
