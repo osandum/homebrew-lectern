@@ -3,8 +3,8 @@ class Lectern < Formula
 
   desc "Read-only Markdown viewer for GNOME, in the style of Papers"
   homepage "https://github.com/osandum/lectern"
-  url "https://github.com/osandum/lectern/archive/refs/tags/v0.4.8.tar.gz"
-  sha256 "9674e412dfe996c7864fec80fa9e6c710825f61dd060ab168576335aa9278c65"
+  url "https://github.com/osandum/lectern/archive/refs/tags/v0.4.9.tar.gz"
+  sha256 "75c47a972c8679933c2cba8501c03abf4ea6ef0ee41aa5888b4480c54f4a0669"
   license "GPL-2.0-or-later"
 
   depends_on "gtk4"
@@ -47,6 +47,25 @@ class Lectern < Formula
     # PyGObject, and the GTK4/libadwaita typelibs with it, come from
     # Homebrew's pygobject3, not from PyPI -- the venv has to see them.
     virtualenv_install_with_resources(system_site_packages: true)
+
+    return unless OS.mac?
+
+    # Lectern.app runs Lectern in its own executable, embedding Python, so
+    # macOS shows Lectern's name and icon and Finder's open events reach it.
+    # It points at opt_libexec, which survives upgrades.
+    ENV["PYTHON_CONFIG"] = formula_opt_bin("python@3.15")/"python3.15-config"
+    system "build-aux/macos/build-app.sh", opt_libexec/"bin/python", version,
+           HOMEBREW_PREFIX/"lib", prefix/"Lectern.app"
+  end
+
+  def caveats
+    return unless OS.mac?
+
+    <<~EOS
+      To open Markdown files with Lectern from Finder, link the app into
+      Applications:
+        ln -sf #{opt_prefix}/Lectern.app /Applications/
+    EOS
   end
 
   test do
@@ -63,5 +82,12 @@ class Lectern < Formula
       print(" ".join(t.type for t in tokens))
     PY
     assert_match "table_open", output
+    return unless OS.mac?
+
+    # Running the app would start GTK, so check the bundle is complete.
+    app = prefix/"Lectern.app/Contents"
+    assert_predicate app/"MacOS/Lectern", :executable?
+    assert_path_exists app/"Resources/Lectern.icns"
+    assert_equal version.to_s, shell_output("plutil -extract CFBundleVersion raw #{app}/Info.plist").strip
   end
 end
