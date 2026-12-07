@@ -5,6 +5,7 @@ class Lectern < Formula
   homepage "https://github.com/osandum/lectern"
   url "https://github.com/osandum/lectern/archive/refs/tags/v0.4.10.tar.gz"
   sha256 "cd4bb871222789dad419d8828e643659988fbb6c283dfc5861d12bc12011e3e8"
+  head "https://github.com/osandum/lectern.git", branch: "main"
   license "GPL-2.0-or-later"
 
   depends_on "gtk4"
